@@ -34,17 +34,17 @@
 
 /* ---------- Modo oscuro ---------- */
 html[data-theme="dark"]{
-  --bg:#121214;
-  --bg-2:#18181B;
-  --surface:#1C1C20;
-  --surface-2:#232329;
-  --line:#2E2E36;
+  --bg:#090710;
+  --bg-2:rgba(17,13,29,.78);
+  --surface:rgba(20,16,36,.62);
+  --surface-2:rgba(255,255,255,.045);
+  --line:rgba(255,255,255,.09);
   --text:#F4F4F6;
   --text-2:#A1A1AA;
   --text-3:#71717A;
-  --shadow:0 18px 40px -22px rgba(0,0,0,.9);
-  --glow:0 0 0 1px rgba(168,85,247,.25), 0 12px 30px -16px rgba(168,85,247,.55);
-  --track:#2A2A31;
+  --shadow:0 22px 60px -32px rgba(0,0,0,.88),0 10px 34px -26px rgba(109,40,217,.45);
+  --glow:0 0 0 1px rgba(168,85,247,.22),0 12px 34px -18px rgba(168,85,247,.42);
+  --track:rgba(255,255,255,.1);
 }
 
 /* ---------- Modo claro ---------- */
@@ -75,6 +75,20 @@ body{
   -webkit-font-smoothing:antialiased;
   transition:background var(--t),color var(--t);
 }
+/* Iluminación ambiental fija: decorativa y siempre detrás del contenido. */
+.ambient{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(37,22,67,.28),transparent 65%)}
+.ambient__orb{position:absolute;display:block;width:38vw;height:38vw;min-width:280px;min-height:280px;border-radius:50%;filter:blur(80px);opacity:.2}
+.ambient__orb--one{top:-18%;left:-10%;background:#8A2BE2}
+.ambient__orb--two{top:20%;right:-20%;background:#A855F7;opacity:.15}
+.ambient__orb--three{bottom:-28%;left:25%;background:#6D28D9;opacity:.19}
+.ambient__orb--four{top:44%;left:38%;width:28vw;height:28vw;background:#3B82F6;opacity:.07}
+.ambient__bubble{position:absolute;display:block;border:1px solid rgba(168,85,247,.25);border-radius:50%;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.12),rgba(168,85,247,.025) 55%,transparent 75%);box-shadow:inset 1px 1px 10px rgba(255,255,255,.04),0 0 24px rgba(168,85,247,.06);animation:bubble-float 19s ease-in-out infinite alternate}
+.ambient__bubble--one{width:86px;height:86px;left:13%;top:24%;animation-duration:21s}
+.ambient__bubble--two{width:34px;height:34px;left:44%;top:14%;animation-delay:-7s;animation-duration:16s}
+.ambient__bubble--three{width:58px;height:58px;right:13%;top:63%;animation-delay:-11s}
+.ambient__bubble--four{width:24px;height:24px;right:34%;bottom:12%;animation-delay:-4s;animation-duration:14s}
+.ambient__bubble--five{width:45px;height:45px;left:6%;bottom:14%;animation-delay:-9s;animation-duration:23s}
+@keyframes bubble-float{from{transform:translate3d(0,0,0)}to{transform:translate3d(16px,-24px,0)}}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:none}
 :focus-visible{outline:2px solid var(--neon);outline-offset:2px;border-radius:6px}
@@ -106,6 +120,8 @@ button{cursor:pointer;background:none;border:none}
   position:sticky;top:0;height:100dvh;
   width:100%;
   background:var(--bg-2);
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
   border-right:1px solid var(--line);
   padding:18px 12px;
   display:flex;flex-direction:column;gap:6px;
@@ -197,9 +213,12 @@ html[data-theme="light"] .switch::after{transform:translateX(28px);background:va
 .card{
   background:var(--surface);
   border:1px solid var(--line);
+  border-top-color:rgba(168,85,247,.28);
   border-radius:var(--radius-m);
   padding:18px;
   box-shadow:var(--shadow);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
 }
 .card__head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .card__head h3{margin:0;font-size:16px;font-weight:600;letter-spacing:-.01em}
@@ -251,6 +270,8 @@ input[type="checkbox"]{width:auto}
   border:1px solid var(--line);border-radius:var(--radius-l);
   padding:22px;box-shadow:var(--shadow);
   max-height:90dvh;overflow:auto;
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
 }
 .modal__box h3{margin:0 0 16px;font-size:18px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
@@ -267,5 +288,5 @@ input[type="checkbox"]{width:auto}
   .row{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){
-  *{transition:none!important;animation:none!important}
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
