@@ -75,13 +75,56 @@ const Sidebar = {
 
 /* ---------- Navegación entre vistas ---------- */
 const Nav = {
+  activate(btn) {
+    const view = btn.dataset.view;
+    $$('#nav .nav-item').forEach((item) => item.classList.toggle('is-active', item.dataset.view === view));
+    $$('.view-tab').forEach((item) => item.classList.toggle('is-active', item === btn));
+    $$('.view').forEach((item) => item.classList.toggle('is-active', item.id === `view-${view}`));
+  },
   init() {
-    $('#nav').addEventListener('click', (ev) => {
-      const btn = ev.target.closest('.nav-item');
-      if (!btn) return;
-      $$('#nav .nav-item').forEach((b) => b.classList.toggle('is-active', b === btn));
-      $$('.view').forEach((v) => v.classList.toggle('is-active', v.id === `view-${btn.dataset.view}`));
+    document.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('#nav .nav-item, .view-tab');
+      if (btn) this.activate(btn);
     });
+  }
+};
+
+/* ---------- Movimiento ambiental de burbujas ---------- */
+const BubbleMotion = {
+  frame: 0,
+  items: [],
+  reduced: window.matchMedia('(prefers-reduced-motion: reduce)'),
+  init() {
+    this.items = $$('.ambient__bubble, .ambient__orb').map((el, index) => ({
+      el,
+      phase: index * 1.71,
+      speed: 0.00012 + (index % 4) * 0.000025,
+      driftX: 10 + (index % 3) * 5,
+      driftY: 12 + (index % 4) * 5
+    }));
+    if (!this.items.length || this.reduced.matches) return;
+    const start = () => { this.frame = requestAnimationFrame((time) => this.tick(time)); };
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) cancelAnimationFrame(this.frame);
+      else start();
+    });
+    this.reduced.addEventListener?.('change', () => {
+      if (this.reduced.matches) {
+        cancelAnimationFrame(this.frame);
+        this.items.forEach(({ el }) => { el.style.transform = ''; });
+      }
+      else start();
+    });
+    start();
+  },
+  tick(time) {
+    if (document.hidden || this.reduced.matches) return;
+    this.items.forEach(({ el, phase, speed, driftX, driftY }) => {
+      const x = Math.sin(time * speed + phase) * driftX;
+      const y = Math.cos(time * speed * 0.83 + phase) * driftY;
+      el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+    });
+    this.frame = requestAnimationFrame((next) => this.tick(next));
   }
 };
 
@@ -123,6 +166,7 @@ Theme.init();
 Sidebar.init();
 Nav.init();
 Clock.init();
+BubbleMotion.init();
 Modals.init();
 
 initCalendar();

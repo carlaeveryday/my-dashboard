@@ -41,11 +41,11 @@
     </div>
 
     <nav id="nav">
-      <button class="nav-item is-active" data-view="inicio">
+      <button class="nav-item" data-view="inicio">
         <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
         <span class="sidebar__label">Inicio</span>
       </button>
-      <button class="nav-item" data-view="calendario">
+      <button class="nav-item is-active" data-view="calendario">
         <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
         <span class="sidebar__label">Calendario</span>
       </button>
@@ -76,6 +76,7 @@
 
     <header class="topbar">
       <h1 class="wordmark">MY DASHBOARD</h1>
+      <div class="bubble-status"><span></span>Modo Burbuja Activo</div>
       <div class="topbar__spacer"></div>
       <div class="clock">
         <div>
@@ -89,12 +90,19 @@
     </header>
 
     <div class="greeting">
-      <h2 id="greetText">¡Hola, Carla!</h2>
+      <h2 id="greetText">Buenas tardes, Carla</h2>
       <p>1º de Bachillerato · <span id="pendingCount">—</span></p>
     </div>
 
+    <nav class="view-tabs" aria-label="Secciones principales">
+      <button class="view-tab is-active" data-view="calendario">Calendario</button>
+      <button class="view-tab" data-view="tareas">Cronómetros</button>
+      <button class="view-tab" data-view="notas">Diario</button>
+      <button class="view-tab" data-view="accesos">iPhone</button>
+    </nav>
+
     <!-- ---------- Vista: Inicio ---------- -->
-    <section class="view is-active" id="view-inicio">
+    <section class="view" id="view-inicio">
       <div class="grid grid--home">
         <div class="card">
           <div class="cal__top">
@@ -130,7 +138,7 @@
     </section>
 
     <!-- ---------- Vista: Calendario ---------- -->
-    <section class="view" id="view-calendario">
+    <section class="view is-active" id="view-calendario">
       <div class="card">
         <div class="cal__top">
           <div class="cal__nav">

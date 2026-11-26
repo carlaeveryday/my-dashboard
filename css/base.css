@@ -82,13 +82,14 @@ body{
 .ambient__orb--two{top:20%;right:-20%;background:#A855F7;opacity:.15}
 .ambient__orb--three{bottom:-28%;left:25%;background:#6D28D9;opacity:.19}
 .ambient__orb--four{top:44%;left:38%;width:28vw;height:28vw;background:#3B82F6;opacity:.07}
-.ambient__bubble{position:absolute;display:block;border:1px solid rgba(168,85,247,.25);border-radius:50%;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.12),rgba(168,85,247,.025) 55%,transparent 75%);box-shadow:inset 1px 1px 10px rgba(255,255,255,.04),0 0 24px rgba(168,85,247,.06);animation:bubble-float 19s ease-in-out infinite alternate}
-.ambient__bubble--one{width:86px;height:86px;left:13%;top:24%;animation-duration:21s}
-.ambient__bubble--two{width:34px;height:34px;left:44%;top:14%;animation-delay:-7s;animation-duration:16s}
-.ambient__bubble--three{width:58px;height:58px;right:13%;top:63%;animation-delay:-11s}
-.ambient__bubble--four{width:24px;height:24px;right:34%;bottom:12%;animation-delay:-4s;animation-duration:14s}
-.ambient__bubble--five{width:45px;height:45px;left:6%;bottom:14%;animation-delay:-9s;animation-duration:23s}
-@keyframes bubble-float{from{transform:translate3d(0,0,0)}to{transform:translate3d(16px,-24px,0)}}
+.ambient__bubble{position:absolute;display:block;border:1px solid rgba(168,85,247,.3);border-radius:50%;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.18),rgba(168,85,247,.08) 24%,rgba(84,35,143,.11) 58%,rgba(10,7,22,.12) 78%);box-shadow:inset 2px 3px 12px rgba(255,255,255,.12),inset -8px -10px 20px rgba(62,24,117,.22),0 0 24px rgba(168,85,247,.1);will-change:transform}
+.ambient__bubble::after{content:"";position:absolute;width:24%;height:15%;top:17%;left:20%;border-radius:50%;background:rgba(255,255,255,.34);filter:blur(4px);transform:rotate(-32deg)}
+.ambient__bubble--one{width:86px;height:86px;left:13%;top:24%}
+.ambient__bubble--two{width:34px;height:34px;left:44%;top:14%}
+.ambient__bubble--three{width:58px;height:58px;right:13%;top:63%}
+.ambient__bubble--four{width:24px;height:24px;right:34%;bottom:12%}
+.ambient__bubble--five{width:45px;height:45px;left:6%;bottom:14%}
+.ambient__orb{will-change:transform}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:none}
 :focus-visible{outline:2px solid var(--neon);outline-offset:2px;border-radius:6px}
@@ -169,11 +170,13 @@ button{cursor:pointer;background:none;border:none}
 /* ---------- Cabecera ---------- */
 .topbar{
   display:flex;align-items:center;gap:16px;
-  background:linear-gradient(100deg,var(--violet-600),var(--neon));
+  background:linear-gradient(105deg,#8519ed 0%,#a52ff2 58%,#8e23de 100%);
   border-radius:var(--radius-l);
   padding:16px 20px;
   box-shadow:var(--glow);
 }
+.bubble-status{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;font-size:12px;font-weight:600;white-space:nowrap}
+.bubble-status span{width:8px;height:8px;border-radius:50%;background:#73f0ce;box-shadow:0 0 10px #73f0ce}
 .wordmark{
   font-family:var(--font-display);
   font-size:clamp(22px,3.4vw,34px);
@@ -208,6 +211,10 @@ html[data-theme="light"] .switch::after{transform:translateX(28px);background:va
 .greeting{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:26px 2px 20px}
 .greeting h2{margin:0;font-size:clamp(24px,3.2vw,32px);font-weight:700;letter-spacing:-.02em}
 .greeting p{margin:0 0 4px;color:var(--text-2);font-size:14px}
+.view-tabs{display:flex;align-items:center;gap:4px;width:max-content;max-width:100%;overflow:auto;padding:4px;margin:-8px 0 20px;border:1px solid rgba(168,85,247,.25);border-radius:999px;background:rgba(38,23,62,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.view-tab{padding:6px 14px;border-radius:999px;color:var(--text-2);font-size:12px;font-weight:600;white-space:nowrap;transition:background var(--t),color var(--t)}
+.view-tab:hover{color:var(--text)}
+.view-tab.is-active{background:linear-gradient(100deg,#8A2BE2,#A855F7);color:white;box-shadow:0 4px 16px rgba(168,85,247,.28)}
 
 /* ---------- Tarjetas ---------- */
 .card{
@@ -286,6 +293,10 @@ input[type="checkbox"]{width:auto}
   .app{grid-template-columns:var(--rail)}
   .main{padding:16px 14px 50px}
   .row{grid-template-columns:1fr}
+  .topbar{gap:9px;padding:12px}
+  .wordmark{font-size:clamp(16px,4vw,24px)}
+  .bubble-status{font-size:0;padding:7px}
+  .bubble-status span{width:9px;height:9px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
