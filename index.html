@@ -7,7 +7,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
 
 <!-- Base: tokens de color, tipografía, layout, sidebar, cabecera, botones, modales -->
 <link rel="stylesheet" href="css/base.css">
@@ -30,6 +30,7 @@
   <span class="ambient__bubble ambient__bubble--four"></span>
   <span class="ambient__bubble ambient__bubble--five"></span>
 </div>
+<canvas id="bubbleCanvas" aria-hidden="true"></canvas>
 
 <div class="app">
 
@@ -64,6 +65,10 @@
     </nav>
 
     <div class="sidebar__foot">
+      <button class="nav-item bubble-burst" id="burstBubblesBtn" title="Lanzar burbujas" aria-label="Lanzar burbujas">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="14" r="4.5"/><circle cx="16.5" cy="8.5" r="3"/><circle cx="16" cy="16.5" r="2"/></svg>
+        <span class="sidebar__label">Lanzar burbujas</span>
+      </button>
       <button class="nav-item" id="pinBtn" title="Fijar el menú abierto">
         <svg viewBox="0 0 24 24"><path d="M9 4h6l-1 6 4 3v2H6v-2l4-3-1-6Z"/><path d="M12 15v5"/></svg>
         <span class="sidebar__label">Fijar menú</span>

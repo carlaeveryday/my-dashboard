@@ -12,17 +12,17 @@
 .cal__dow{text-align:center;font-size:11px;color:var(--text-3);padding-bottom:4px}
 
 .cal__day{
-  position:relative;min-height:74px;border-radius:12px;
-  border:1px solid transparent;background:var(--surface-2);
+  position:relative;min-height:74px;border-radius:16px;
+  border:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.03);
   padding:6px 6px 4px;text-align:left;
   display:flex;flex-direction:column;gap:3px;
   transition:border-color var(--t),transform var(--t);
 }
-.cal__day:hover{border-color:var(--neon);transform:translateY(-2px)}
+.cal__day:hover{border-color:rgba(192,132,252,.35);background:rgba(168,85,247,.14);transform:translateY(-2px);box-shadow:0 6px 18px rgba(139,92,246,.18)}
 .cal__day.is-out{opacity:.35}
 .cal__day.is-selected{border-color:var(--neon);box-shadow:inset 0 0 0 1px var(--neon)}
 .cal__day.is-today .cal__num{
-  background:var(--neon);color:#fff;border-radius:50%;
+  background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;border-radius:50%;box-shadow:0 0 16px rgba(168,85,247,.75);
   width:24px;height:24px;display:grid;place-items:center;
 }
 .cal__num{font-size:13px;font-weight:600}
