@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="css/grades.css">
 <link rel="stylesheet" href="css/todos.css">
 <link rel="stylesheet" href="css/links.css">
+<link rel="stylesheet" href="css/iphone.css">
 </head>
 <body>
 
@@ -62,6 +63,10 @@
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
         <span class="sidebar__label">Accesos</span>
       </button>
+      <button class="nav-item" data-view="iphone">
+        <svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+        <span class="sidebar__label">iPhone</span>
+      </button>
     </nav>
 
     <div class="sidebar__foot">
@@ -103,7 +108,7 @@
       <button class="view-tab is-active" data-view="calendario">Calendario</button>
       <button class="view-tab" data-view="tareas">Cronómetros</button>
       <button class="view-tab" data-view="notas">Diario</button>
-      <button class="view-tab" data-view="accesos">iPhone</button>
+      <button class="view-tab" data-view="iphone">iPhone</button>
     </nav>
 
     <!-- ---------- Vista: Inicio ---------- -->
@@ -234,6 +239,37 @@
       <div class="card">
         <div class="card__head"><h3>Accesos rápidos</h3></div>
         <div class="links" id="linksGrid"></div>
+      </div>
+    </section>
+
+    <!-- ---------- Vista: Uso del iPhone ---------- -->
+    <section class="view iphone-view" id="view-iphone" aria-labelledby="iphoneTitle">
+      <div class="iphone-heading">
+        <div>
+          <h2 id="iphoneTitle">Uso del iPhone</h2>
+          <p>Actividad recibida automáticamente desde Supabase.</p>
+        </div>
+        <button class="btn iphone-refresh" id="iphoneRefresh" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 17 6.5L20 12M4 12l3 5.5A7 7 0 0 0 18.5 15"/></svg>
+          Actualizar
+        </button>
+      </div>
+      <p class="iphone-status" id="iphoneStatus" role="status" aria-live="polite">Entra en esta pestaña para cargar el uso registrado.</p>
+
+      <div class="iphone-summary" id="iphoneSummary" aria-label="Resumen de uso">
+        <article class="card iphone-metric"><span class="iphone-metric__label">Aperturas totales</span><strong id="iphoneTotalOpens">—</strong><small id="iphoneAppCount">Esperando datos</small></article>
+        <article class="card iphone-metric"><span class="iphone-metric__label">Tiempo calculado</span><strong id="iphoneTotalTime">—</strong><small>Sesiones cerradas</small></article>
+        <article class="card iphone-metric"><span class="iphone-metric__label">Sesión media</span><strong id="iphoneAverageTime">—</strong><small id="iphoneSessionCount">Sesiones completas</small></article>
+      </div>
+
+      <div class="card iphone-section">
+        <div class="card__head"><h3>Uso por aplicación</h3></div>
+        <div class="iphone-apps" id="iphoneApps"></div>
+      </div>
+
+      <div class="card iphone-section">
+        <div class="card__head"><h3>Sesiones recientes</h3><span class="muted">Aperturas y cierres emparejados por aplicación</span></div>
+        <div class="iphone-history" id="iphoneSessions"></div>
       </div>
     </section>
 

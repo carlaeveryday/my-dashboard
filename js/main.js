@@ -12,6 +12,7 @@ import { initEvents } from './events.js';
 import { initGrades } from './grades.js';
 import { initTodos } from './todos.js';
 import { initLinks } from './links.js';
+import { initIphone } from './iphone.js';
 
 /* ---------- Tema ---------- */
 const Theme = {
@@ -77,9 +78,11 @@ const Sidebar = {
 const Nav = {
   activate(btn) {
     const view = btn.dataset.view;
+    const enteringIphone = view === 'iphone' && !$('#view-iphone')?.classList.contains('is-active');
     $$('#nav .nav-item').forEach((item) => item.classList.toggle('is-active', item.dataset.view === view));
     $$('.view-tab').forEach((item) => item.classList.toggle('is-active', item.dataset.view === view));
     $$('.view').forEach((item) => item.classList.toggle('is-active', item.id === `view-${view}`));
+    if (enteringIphone) document.dispatchEvent(new CustomEvent('dashboard:viewchange', { detail: { view } }));
   },
   init() {
     document.addEventListener('click', (ev) => {
@@ -255,6 +258,7 @@ initEvents();
 initGrades();
 initTodos();
 initLinks();
+initIphone();
 
 // Cuando llegan los ajustes guardados en Supabase, refleja tema y menú fijado.
 onChange(() => {

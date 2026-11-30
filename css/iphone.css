@@ -1,0 +1,49 @@
+/* ============================================================
+   iphone.css — métricas de uso del iPhone y sesiones.
+   ============================================================ */
+.iphone-view{flex-direction:column;gap:16px}
+.iphone-view.is-active{display:flex}
+.iphone-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.iphone-heading h2{margin:0;font-size:clamp(22px,3vw,30px);letter-spacing:-.03em}
+.iphone-heading p{margin:4px 0 0;color:var(--text-2);font-size:13px}
+.iphone-refresh{padding:8px 13px;font-size:12px;background:rgba(255,255,255,.045)}
+.iphone-refresh svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.iphone-refresh:disabled{opacity:.55;cursor:wait;transform:none}
+.iphone-status{min-height:18px;margin:-8px 2px 0;color:var(--text-2);font-size:12px}
+.iphone-status[data-state="error"]{color:#fca5a5}
+.iphone-status[data-state="cache"]{color:#fcd34d}
+.iphone-status[data-state="success"]{color:#86efac}
+.iphone-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.iphone-metric{display:flex;flex-direction:column;gap:4px;min-width:0;padding:17px 19px}
+.iphone-metric__label{color:var(--text-2);font-size:12px;font-weight:600}
+.iphone-metric strong{font-size:clamp(23px,3vw,32px);line-height:1.2;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.iphone-metric small{color:var(--text-3);font-size:11px}
+.iphone-section{padding:18px}
+.iphone-section .card__head{margin-bottom:12px}
+.iphone-apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.iphone-app{min-width:0;padding:14px 15px;border:1px solid rgba(255,255,255,.07);border-radius:16px;background:rgba(255,255,255,.035)}
+.iphone-app__top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.iphone-app__name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:700}
+.iphone-app__opens{flex:none;color:#d8b4fe;font-size:11px;font-weight:600}
+.iphone-app__details{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;color:var(--text-2);font-size:11px}
+.iphone-history{display:flex;flex-direction:column;gap:7px}
+.iphone-session{display:grid;grid-template-columns:minmax(105px,.8fr) minmax(0,1.3fr) minmax(0,1.3fr) minmax(90px,.8fr);align-items:center;gap:12px;padding:10px 12px;border:1px solid rgba(255,255,255,.055);border-radius:12px;background:rgba(255,255,255,.025);font-size:12px}
+.iphone-session__app{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.iphone-session__cell{min-width:0;color:var(--text-2)}
+.iphone-session__cell small{display:block;color:var(--text-3);font-size:10px}
+.iphone-session__duration{text-align:right;color:#e9d5ff;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.iphone-empty{padding:20px;text-align:center;color:var(--text-2);font-size:12px;border:1px dashed var(--line);border-radius:14px}
+
+@media(max-width:760px){
+  .iphone-view{gap:12px}
+  .iphone-heading{align-items:flex-start}
+  .iphone-summary{grid-template-columns:1fr}
+  .iphone-metric{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1px 12px;padding:13px 15px}
+  .iphone-metric__label{grid-column:1;grid-row:1}
+  .iphone-metric strong{grid-column:2;grid-row:1 / span 2;font-size:23px}
+  .iphone-metric small{grid-column:1;grid-row:2}
+  .iphone-section{padding:14px}
+  .iphone-session{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+  .iphone-session__app{grid-column:1;grid-row:1}
+  .iphone-session__duration{grid-column:2;grid-row:1}
+}
