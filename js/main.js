@@ -78,11 +78,14 @@ const Sidebar = {
 const Nav = {
   activate(btn) {
     const view = btn.dataset.view;
-    const enteringIphone = view === 'iphone' && !$('#view-iphone')?.classList.contains('is-active');
+    const previousView = $('.view.is-active')?.id.replace(/^view-/, '');
+    const changedView = previousView !== view;
     $$('#nav .nav-item').forEach((item) => item.classList.toggle('is-active', item.dataset.view === view));
     $$('.view-tab').forEach((item) => item.classList.toggle('is-active', item.dataset.view === view));
     $$('.view').forEach((item) => item.classList.toggle('is-active', item.id === `view-${view}`));
-    if (enteringIphone) document.dispatchEvent(new CustomEvent('dashboard:viewchange', { detail: { view } }));
+    if (changedView && (previousView === 'iphone' || view === 'iphone')) {
+      document.dispatchEvent(new CustomEvent('dashboard:viewchange', { detail: { view, previousView } }));
+    }
   },
   init() {
     document.addEventListener('click', (ev) => {

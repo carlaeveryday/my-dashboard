@@ -249,10 +249,13 @@
           <h2 id="iphoneTitle">Uso del iPhone</h2>
           <p>Actividad recibida automáticamente desde Supabase.</p>
         </div>
-        <button class="btn iphone-refresh" id="iphoneRefresh" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 17 6.5L20 12M4 12l3 5.5A7 7 0 0 0 18.5 15"/></svg>
-          Actualizar
-        </button>
+        <div class="iphone-actions">
+          <span class="iphone-live" id="iphoneRealtimeStatus" data-state="idle" role="status" aria-live="polite"><i></i><span>En espera</span></span>
+          <button class="btn iphone-refresh" id="iphoneRefresh" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 17 6.5L20 12M4 12l3 5.5A7 7 0 0 0 18.5 15"/></svg>
+            Actualizar
+          </button>
+        </div>
       </div>
       <p class="iphone-status" id="iphoneStatus" role="status" aria-live="polite">Entra en esta pestaña para cargar el uso registrado.</p>
 

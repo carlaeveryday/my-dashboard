@@ -2,13 +2,99 @@
    iphone.js — lectura de iphone_usage y resumen de sesiones.
    Configuración de Supabase: pega la clave pública en SUPABASE_ANON_KEY.
    ============================================================ */
-const SUPABASE_URL = 'https://obrtdqnvreuwawsobqza.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_78TDSfcLW_PWUYLOfmIVcg_X37bbpcW';
+import { supabase } from './store.js';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './supabase-config.js';
+
 const SUPABASE_TABLE = 'iphone_usage';
 
 const CACHE_KEY = 'my-dashboard:iphone_usage:v1';
 const REST_URL = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=*&order=id.asc`;
 let inFlight = null;
+let realtimeChannel = null;
+let realtimeBuffer = [];
+let realtimeSequence = 0;
+
+function rowKey(row) {
+  return row?.id !== undefined && row.id !== null ? `id:${String(row.id)}` : `row:${JSON.stringify(row)}`;
+}
+
+function mergeRowsById(baseRows, incomingRows) {
+  const rows = [];
+  const positions = new Map();
+  [...(baseRows || []), ...(incomingRows || [])].forEach((row) => {
+    const key = rowKey(row);
+    if (positions.has(key)) rows[positions.get(key)] = row;
+    else {
+      positions.set(key, rows.length);
+      rows.push(row);
+    }
+  });
+  return rows;
+}
+
+function setRealtimeStatus(state, label, title = '') {
+  const indicator = document.querySelector('#iphoneRealtimeStatus');
+  if (!indicator) return;
+  indicator.dataset.state = state;
+  indicator.title = title || label;
+  indicator.querySelector('span:last-child').textContent = label;
+}
+
+function receiveRealtimeInsert(channel, row) {
+  if (realtimeChannel !== channel || !row || typeof row !== 'object') return;
+  const key = rowKey(row);
+  if (lastRows.some((existing) => rowKey(existing) === key)) return;
+
+  if (inFlight) realtimeBuffer = mergeRowsById(realtimeBuffer, [row]);
+  lastRows = mergeRowsById(lastRows, [row]);
+  writeCache(lastRows);
+  syncAppFilter(lastRows);
+  renderFiltered();
+}
+
+function startRealtime() {
+  if (realtimeChannel) return;
+  if (!inFlight) realtimeBuffer = [];
+  const channel = supabase
+    .channel(`iphone-usage-${Date.now()}-${++realtimeSequence}`)
+    .on('postgres_changes', {
+      event: 'INSERT',
+      schema: 'public',
+      table: SUPABASE_TABLE
+    }, (payload) => receiveRealtimeInsert(channel, payload.new));
+
+  realtimeChannel = channel;
+  setRealtimeStatus('connecting', 'Conectando…');
+  channel.subscribe((status, error) => {
+    if (realtimeChannel !== channel) return;
+    if (status === 'SUBSCRIBED') {
+      setRealtimeStatus('live', 'En vivo');
+      const reconcile = () => {
+        if (realtimeChannel === channel) loadIphoneUsage();
+      };
+      if (inFlight) inFlight.then(reconcile);
+      else reconcile();
+    }
+    else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+      setRealtimeStatus('error', 'Sin conexión', error?.message || 'Realtime no está disponible.');
+    } else if (status === 'CLOSED') {
+      setRealtimeStatus('error', 'Desconectado', 'El canal Realtime se cerró.');
+    }
+  });
+}
+
+async function stopRealtime() {
+  const channel = realtimeChannel;
+  realtimeChannel = null;
+  if (!inFlight) realtimeBuffer = [];
+  setRealtimeStatus('paused', 'En espera');
+  if (!channel) return;
+  try {
+    await supabase.removeChannel(channel);
+  } catch (error) {
+    console.warn('[iPhone] No se pudo cerrar el canal Realtime:', error);
+  }
+}
 
 const monthNames = new Map([
   ['ene', 0], ['enero', 0], ['feb', 1], ['febrero', 1], ['mar', 2], ['marzo', 2],
@@ -344,6 +430,7 @@ function cacheTimestamp(savedAt) {
 async function loadIphoneUsage() {
   if (inFlight) return inFlight;
   const button = document.querySelector('#iphoneRefresh');
+  realtimeBuffer = [];
   button.disabled = true;
   button.setAttribute('aria-busy', 'true');
   setStatus('Actualizando datos de Supabase…');
@@ -362,21 +449,22 @@ async function loadIphoneUsage() {
       if (!response.ok) throw new Error(`Supabase respondió ${response.status}`);
       const rows = await response.json();
       if (!Array.isArray(rows)) throw new Error('La respuesta de Supabase no es una lista.');
-      writeCache(rows);
-      lastRows = rows;
-      syncAppFilter(rows);
+      lastRows = mergeRowsById(rows, realtimeBuffer);
+      syncAppFilter(lastRows);
       renderFiltered();
+      writeCache(lastRows);
       const stamp = new Intl.DateTimeFormat('es-ES', { hour: '2-digit', minute: '2-digit' }).format(new Date());
       setStatus(`Datos actualizados a las ${stamp}.`, 'success');
     } catch (error) {
       const cached = readCache();
       if (cached) {
-        lastRows = cached.rows;
+        lastRows = mergeRowsById(cached.rows, realtimeBuffer);
         syncAppFilter(lastRows);
         renderFiltered();
+        writeCache(lastRows);
         setStatus(`No se pudo actualizar Supabase. Mostrando la copia local.${cacheTimestamp(cached.savedAt)}`, 'cache');
       } else {
-        lastRows = [];
+        lastRows = mergeRowsById([], realtimeBuffer);
         syncAppFilter(lastRows);
         renderFiltered();
         setStatus('No se pudieron cargar los datos y todavía no hay una copia guardada. Comprueba la conexión y los permisos de lectura RLS.', 'error');
@@ -385,6 +473,7 @@ async function loadIphoneUsage() {
     } finally {
       button.disabled = false;
       button.removeAttribute('aria-busy');
+      realtimeBuffer = [];
       inFlight = null;
     }
   })();
@@ -407,7 +496,15 @@ export function initIphone() {
     });
   });
   document.addEventListener('dashboard:viewchange', (event) => {
-    if (event.detail?.view === 'iphone') loadIphoneUsage();
+    if (event.detail?.view === 'iphone') {
+      startRealtime();
+      loadIphoneUsage();
+    } else if (event.detail?.previousView === 'iphone') {
+      stopRealtime();
+    }
   });
-  if (document.querySelector('#view-iphone')?.classList.contains('is-active')) loadIphoneUsage();
+  if (document.querySelector('#view-iphone')?.classList.contains('is-active')) {
+    startRealtime();
+    loadIphoneUsage();
+  }
 }
