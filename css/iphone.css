@@ -23,9 +23,29 @@
 .iphone-apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
 .iphone-app{min-width:0;padding:14px 15px;border:1px solid rgba(255,255,255,.07);border-radius:16px;background:rgba(255,255,255,.035)}
 .iphone-app__top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.iphone-app__name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:700}
+.iphone-app__name{min-width:0;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:700}
 .iphone-app__opens{flex:none;color:#d8b4fe;font-size:11px;font-weight:600}
 .iphone-app__details{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;color:var(--text-2);font-size:11px}
+.iphone-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.42fr);gap:12px}
+.iphone-filters label{display:flex;flex-direction:column;gap:5px;color:var(--text-2);font-size:11px;font-weight:600}
+.iphone-filters input,.iphone-filters select{height:40px;padding:8px 12px;background:rgba(15,12,25,.72);border-color:rgba(255,255,255,.1);font-size:12px}
+.iphone-filters input:focus,.iphone-filters select:focus{border-color:rgba(192,132,252,.65);box-shadow:0 0 0 3px rgba(147,51,234,.12)}
+.iphone-chart-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:8px}
+.iphone-chart-heading .card__head{margin:0}
+.iphone-chart-tabs{display:flex;gap:3px;padding:3px;border:1px solid rgba(255,255,255,.08);border-radius:999px;background:rgba(0,0,0,.2)}
+.iphone-chart-tabs button{padding:6px 12px;border-radius:999px;color:var(--text-2);font-size:11px;font-weight:700;transition:background var(--t),color var(--t)}
+.iphone-chart-tabs button:hover{color:var(--text)}
+.iphone-chart-tabs button.is-active{background:linear-gradient(110deg,#9333ea,#7c3aed);color:#fff;box-shadow:0 3px 14px rgba(147,51,234,.3)}
+.iphone-chart-wrap{position:relative;min-width:0}
+.iphone-chart{width:100%;overflow-x:auto;scrollbar-width:thin}
+.iphone-chart-svg{display:block;width:100%;min-width:560px;height:auto;overflow:visible}
+.iphone-chart-grid line{stroke:rgba(255,255,255,.08);stroke-dasharray:3 5}
+.iphone-chart-grid text,.iphone-chart-xlabel{fill:#8990a3;font-family:var(--font-ui);font-size:10px}
+.iphone-chart-line{fill:none;stroke:#b576ff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(168,85,247,.35))}
+.iphone-chart-point{fill:#e9d5ff;stroke:#9333ea;stroke-width:3;cursor:pointer;transition:r 120ms ease,fill 120ms ease}
+.iphone-chart-point:hover,.iphone-chart-point:focus{r:7;fill:#fff;outline:none}
+.iphone-chart-tooltip{position:absolute;z-index:5;max-width:min(330px,90%);padding:8px 10px;border:1px solid rgba(192,132,252,.3);border-radius:10px;background:rgba(17,13,29,.96);box-shadow:0 10px 24px rgba(0,0,0,.34);color:#f3e8ff;font-size:11px;line-height:1.4;pointer-events:none}
+.iphone-chart-tooltip[hidden]{display:none}
 .iphone-history{display:flex;flex-direction:column;gap:7px}
 .iphone-session{display:grid;grid-template-columns:minmax(105px,.8fr) minmax(0,1.3fr) minmax(0,1.3fr) minmax(90px,.8fr);align-items:center;gap:12px;padding:10px 12px;border:1px solid rgba(255,255,255,.055);border-radius:12px;background:rgba(255,255,255,.025);font-size:12px}
 .iphone-session__app{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
@@ -43,6 +63,9 @@
   .iphone-metric strong{grid-column:2;grid-row:1 / span 2;font-size:23px}
   .iphone-metric small{grid-column:1;grid-row:2}
   .iphone-section{padding:14px}
+  .iphone-filters{grid-template-columns:1fr}
+  .iphone-chart-heading{align-items:flex-start;flex-direction:column}
+  .iphone-chart-tabs{align-self:flex-end}
   .iphone-session{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
   .iphone-session__app{grid-column:1;grid-row:1}
   .iphone-session__duration{grid-column:2;grid-row:1}

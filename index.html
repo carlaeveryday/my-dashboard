@@ -258,13 +258,33 @@
 
       <div class="iphone-summary" id="iphoneSummary" aria-label="Resumen de uso">
         <article class="card iphone-metric"><span class="iphone-metric__label">Aperturas totales</span><strong id="iphoneTotalOpens">—</strong><small id="iphoneAppCount">Esperando datos</small></article>
-        <article class="card iphone-metric"><span class="iphone-metric__label">Tiempo calculado</span><strong id="iphoneTotalTime">—</strong><small>Sesiones cerradas</small></article>
-        <article class="card iphone-metric"><span class="iphone-metric__label">Sesión media</span><strong id="iphoneAverageTime">—</strong><small id="iphoneSessionCount">Sesiones completas</small></article>
+        <article class="card iphone-metric"><span class="iphone-metric__label">Tiempo de uso</span><strong id="iphoneTotalTime">—</strong><small>Total de sesiones completadas</small></article>
+        <article class="card iphone-metric"><span class="iphone-metric__label">Sesión media</span><strong id="iphoneAverageTime">—</strong><small id="iphoneSessionCount">Sesiones completadas</small></article>
+      </div>
+
+      <div class="iphone-filters" aria-label="Buscar y filtrar aplicaciones">
+        <label class="iphone-search"><span>Buscar aplicación</span><input id="iphoneSearch" type="search" placeholder="p. ej. TikTok" autocomplete="off"></label>
+        <label class="iphone-select"><span>Aplicación</span><select id="iphoneAppFilter"><option value="">Todas las apps</option></select></label>
       </div>
 
       <div class="card iphone-section">
-        <div class="card__head"><h3>Uso por aplicación</h3></div>
+        <div class="card__head"><h3>Uso por aplicación</h3><span class="muted">Aperturas y duración media</span></div>
         <div class="iphone-apps" id="iphoneApps"></div>
+      </div>
+
+      <div class="card iphone-section">
+        <div class="iphone-chart-heading">
+          <div class="card__head"><h3>Tiempo medio por periodo</h3><span class="muted">Media de sesiones completadas</span></div>
+          <div class="iphone-chart-tabs" role="tablist" aria-label="Periodo de la gráfica">
+            <button type="button" class="is-active" data-chart-range="day" role="tab" aria-selected="true">Día</button>
+            <button type="button" data-chart-range="week" role="tab" aria-selected="false">Semana</button>
+            <button type="button" data-chart-range="month" role="tab" aria-selected="false">Mes</button>
+          </div>
+        </div>
+        <div class="iphone-chart-wrap" id="iphoneChartWrap">
+          <div class="iphone-chart-tooltip" id="iphoneChartTooltip" role="tooltip" hidden></div>
+          <div id="iphoneChart" class="iphone-chart"></div>
+        </div>
       </div>
 
       <div class="card iphone-section">
